@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FraudPulse • Лаборатория платёжных рисков</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="top">
+          <div class="logo">
+            <svg width="38" height="32" viewBox="0 0 38 32">
+              <path
+                d="M1 17H9L15 4L22 28L28 12L31 17H37"
+                stroke="#cafa85"
+                stroke-width="3.7"
+                fill="none"
+                stroke-linejoin="round"
+              /></svg
+            >FraudPulse
+          </div>
+          <div class="micro">Платёжные риски &nbsp; / &nbsp; Сентябрь 2018</div>
+          <div class="tag" id="version"></div>
+        </div>
+        <nav>
+          <button class="active">Очередь проверок</button><button>Эксперименты</button
+          ><button>Разбор операции</button><button>Мониторинг</button
+          ><button>Опоздавшие метки</button><button>Скоринг API</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="active">
+        <div class="micro teal">10 — 30 сентября 2018 &nbsp; / &nbsp; 21 тестовый день</div>
+        <h1>Кого проверить в первую очередь?</h1>
+        <p>
+          Один клиент может сделать десять покупок и занять одно место. Очередь строится по
+          самой рискованной операции за день. Выберите день на графике или измените лимит.
+        </p>
+        <div class="grid">
+          <div class="panel">
+            <div class="row">
+              <h2>Клиенты с фродом по дням</h2>
+              <small>человек в день</small>
+            </div>
+            <div class="legend">
+              <span><i class="dot"></i>Найдены в очереди</span
+              ><span><i class="dot" style="background: #c9dcd4"></i>Вне очереди</span
+              ><span><i class="dot" style="background: #ed7447"></i>Выбранный день</span>
+            </div>
+            <div class="bars" id="bars"></div>
+            <div class="row">
+              <small>10 сен</small><small>15 сен</small><small>20 сен</small
+              ><small>25 сен</small><small>30 сен</small>
+            </div>
+            <div class="note" id="day"></div>
+          </div>
+          <div class="panel hero">
+            <div class="micro lime">Лимит на день</div>
+            <div class="row">
+              <div class="big num" id="k"></div>
+              <small>клиентов</small>
+            </div>
+            <input
+              aria-label="Лимит на день"
+              type="range"
+              min="10"
+              max="250"
+              step="5"
+              value="100"
+              id="capacity"
+            />
+            <div class="row"><small>10</small><small>250</small></div>
+            <div class="rule"></div>
+            <div class="values">
+              <div>
+                <small>Precision@K</small>
+                <div class="strong" id="prec"></div>
+              </div>
+              <div>
+                <small>Recall@K</small>
+                <div class="strong" id="rec"></div>
+              </div>
+            </div>
+            <p id="result"></p>
+          </div>
+        </div>
+        <div class="panel sub">
+          <div class="row">
+            <h2 id="marginal-title">Что дадут ещё 50 мест в день?</h2>
+            <small>за весь тестовый период</small>
+          </div>
+          <div class="split sub" id="comparison"></div>
+        </div>
+      </section>
+      <section>
+        <div class="micro teal">Сравнение моделей</div>
+        <h1>Какая история помогает найти фрод?</h1>
+        <p>
+          На валидации (дни 114–134) глубина 8 дала один дополнительный случай в очереди. У
+          модели глубины 6 чуть выше AP. Именно по этой метрике выбирали модель до открытия
+          теста.
+        </p>
+        <div class="grid">
+          <div class="panel overscroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Валидация</th>
+                  <th>Полей</th>
+                  <th>AP</th>
+                  <th>ROC AUC</th>
+                  <th>P@100¹</th>
+                </tr>
+              </thead>
+              <tbody id="experiments"></tbody>
+            </table>
+            <p class="sub">
+              ¹ Доля клиентов с фродом в ежедневной сотне. AP и ROC AUC рассчитаны по
+              операциям.
+            </p>
+          </div>
+          <div class="panel">
+            <small>ТЕСТ &nbsp; / &nbsp; ДНИ 163–183</small>
+            <div class="big teal" id="ap"></div>
+            <p id="ci"></p>
+            <div class="rule"></div>
+            <div id="models"></div>
+            <div class="note" id="ablation"></div>
+          </div>
+        </div>
+        <div class="panel sub">
+          <h2>Кого выбрали обе модели при лимите 100?</h2>
+          <div class="split sub" id="paired"></div>
+          <p id="pairNote" class="sub"></p>
+        </div>
+      </section>
+      <section>
+        <div class="micro teal">Разбор ошибок</div>
+        <h1>Что повлияло на решение по платежу?</h1>
+        <p>
+          В момент покупки ещё неизвестно, какие платежи пройдут до конца дня. Операцию
+          сравниваем с фиксированным порогом. Исход становится известен позже.
+        </p>
+        <div class="pick">
+          <div class="panel">
+            <h2>Карточка операции</h2>
+            <div class="tabs" id="types">
+              <button data-t="FP" class="active">Ложная тревога</button
+              ><button data-t="FN">Пропуск</button><button data-t="TP">Найдено</button
+              ><button data-t="TN">Норма</button>
+            </div>
+            <select id="cases" aria-label="Операция"></select>
+            <div id="case"></div>
+          </div>
+          <div class="panel">
+            <div class="row">
+              <h2>Вклад признаков</h2>
+              <small>SHAP · логиты</small>
+            </div>
+            <div class="legend">
+              <span><i class="dot"></i>Снижают риск</span
+              ><span><i class="dot" style="background: #dd6035"></i>Повышают риск</span>
+            </div>
+            <div id="shap" class="sub"></div>
+            <div id="why" class="note"></div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="micro teal">Проверка данных</div>
+        <h1>Что видно до поступления меток?</h1>
+        <p>
+          Сравните тест с калибровочным периодом. Стресс-тест удваивает входящую сумму при
+          неизменной истории и повторно запускает модель.
+        </p>
+        <div class="grid">
+          <div class="panel">
+            <div class="row">
+              <h2>Сдвиг распределений · PSI</h2>
+              <small>ориентир 0,20</small>
+            </div>
+            <div class="tabs" id="shift">
+              <button class="active">Исходный поток</button><button>Суммы ×2</button>
+            </div>
+            <div id="psi"></div>
+            <div id="alert" class="note"></div>
+          </div>
+          <div class="panel">
+            <h2>Подтверждённые исходы</h2>
+            <p class="sub">Метки за день доступны спустя 7 суток. Передвиньте дату отчёта.</p>
+            <input
+              aria-label="Дата отчёта"
+              type="range"
+              id="asof"
+              min="163"
+              max="190"
+              value="183"
+            />
+            <div class="row"><small>10 сентября</small><small>7 октября</small></div>
+            <div id="mature"></div>
+          </div>
+        </div>
+        <div class="panel sub" id="load"></div>
+      </section>
+      <section>
+        <div class="micro teal">Эксперимент с задержкой обратной связи</div>
+        <h1>Сколько случаев теряем из-за задержки?</h1>
+        <p>
+          Если банк подтверждает фрод с опозданием, часть истории терминала недоступна. Меняем
+          только момент поступления меток. Модели и очередь из 100 клиентов в день остаются
+          прежними.
+        </p>
+        <div class="grid">
+          <div class="panel">
+            <div class="row">
+              <h2>Срок подтверждения</h2>
+              <small>дни после платежа</small>
+            </div>
+            <div class="tabs" id="delays"></div>
+            <div class="rule"></div>
+            <div id="delayBars"></div>
+            <div id="delayReading" class="note"></div>
+          </div>
+          <div class="panel hero">
+            <div class="micro lime">Разница с обычным режимом</div>
+            <div class="big sub" id="delayLoss"></div>
+            <p>случаев за 21 день</p>
+            <div class="rule"></div>
+            <h2>Взять более старые данные?</h2>
+            <p id="delayDetail" class="sub"></p>
+          </div>
+        </div>
+        <div class="panel sub">
+          <h2>Как читать этот эксперимент</h2>
+          <p class="sub">
+            Первый расчёт ограничивает историю 14 днями. Во втором берём последние семь полных
+            дней с известными исходами. При задержке в две недели в первом окне остаётся только
+            граничная секунда. Это крайний сценарий. Изменения в работе самого банка здесь не
+            моделируются.
+          </p>
+        </div>
+      </section>
+      <section>
+        <div class="micro teal">Запрос к локальному серверу</div>
+        <h1>Проверить новый платёж</h1>
+        <p>
+          Проверьте два платежа одного клиента с паузой в несколько секунд. Во втором ответе
+          счётчик истории вырастет. Сервис запишет оба события в локальную базу. Используйте
+          вымышленные данные.
+        </p>
+        <div class="grid">
+          <div class="panel">
+            <h2>POST /v1/score</h2>
+            <form id="form">
+              <div class="scoreform">
+                <label
+                  >Клиент<input type="number" id="cust" required min="0" value="701" /></label
+                ><label
+                  >Терминал<input type="number" id="term" required min="0" value="40" /></label
+                ><label
+                  >Сумма<input type="number" required id="amt" value="54" min="0" step="0.01"
+                /></label>
+              </div>
+              <button class="primary" id="send">Оценить платёж</button>
+            </form>
+            <div class="note" id="hint"></div>
+          </div>
+          <div class="panel hero">
+            <h2>Ответ сервиса</h2>
+            <pre id="response">Ожидание запроса</pre>
+          </div>
+        </div>
+      </section>
+      <footer class="foot">
+        <span>FraudPulse &nbsp; / &nbsp; Илья Северин</span
+        ><span>Fraud Detection Handbook · 1 754 155 операций</span
+        ><span>Синтетические платежи</span>
+      </footer>
+    </main>
+
+    <script type="application/json" id="report-data">
+      __REPLAY__
+    </script>
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>
