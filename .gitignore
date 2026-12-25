@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.env
+data/*
+!data/README.md
+mlruns/
+*.db*
+*.sqlite*
+.ipynb_checkpoints/
+.DS_Store

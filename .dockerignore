@@ -1,0 +1,7 @@
+*
+!requirements.lock
+!fraudpulse/
+!sql/
+!artifacts/
+!web/
+**/__pycache__/
