@@ -1,0 +1,146 @@
+{
+  "same_reviews": 1701,
+  "both_found": 1074,
+  "linear_only": 9,
+  "trees_only": 117,
+  "net": 108,
+  "days_won": 21,
+  "days_tied": 0,
+  "days_lost": 0,
+  "mean_gain": 5.142857142857143,
+  "mean_gain_ci": [
+    4.0,
+    6.380952380952381
+  ],
+  "terminal_history": {
+    "none": {
+      "payments": 332,
+      "detected": 2
+    },
+    "positive": {
+      "payments": 823,
+      "detected": 782
+    }
+  },
+  "fp_with_history": 726,
+  "capacity": [
+    {
+      "k": 50,
+      "linear": 741,
+      "trees": 771
+    },
+    {
+      "k": 100,
+      "linear": 1083,
+      "trees": 1191
+    },
+    {
+      "k": 150,
+      "linear": 1143,
+      "trees": 1231
+    },
+    {
+      "k": 200,
+      "linear": 1171,
+      "trees": 1245
+    },
+    {
+      "k": 250,
+      "linear": 1189,
+      "trees": 1261
+    }
+  ],
+  "delays": [
+    {
+      "delay": 7,
+      "lookback": 14,
+      "with_signal": 5686,
+      "linear_hits": 1083,
+      "precision": 0.5671428571428572,
+      "recall": 0.7476459510357816,
+      "hits": 1191,
+      "slots": 2100
+    },
+    {
+      "delay": 8,
+      "lookback": 14,
+      "with_signal": 5087,
+      "linear_hits": 1063,
+      "precision": 0.550952380952381,
+      "recall": 0.7263025737602009,
+      "hits": 1157,
+      "slots": 2100
+    },
+    {
+      "delay": 8,
+      "lookback": 15,
+      "with_signal": 5782,
+      "linear_hits": 1044,
+      "precision": 0.5480952380952381,
+      "recall": 0.7225360954174513,
+      "hits": 1151,
+      "slots": 2100
+    },
+    {
+      "delay": 10,
+      "lookback": 14,
+      "with_signal": 3738,
+      "linear_hits": 997,
+      "precision": 0.5195238095238095,
+      "recall": 0.6848713119899561,
+      "hits": 1091,
+      "slots": 2100
+    },
+    {
+      "delay": 10,
+      "lookback": 17,
+      "with_signal": 5854,
+      "linear_hits": 957,
+      "precision": 0.5104761904761905,
+      "recall": 0.6729441305712492,
+      "hits": 1072,
+      "slots": 2100
+    },
+    {
+      "delay": 12,
+      "lookback": 14,
+      "with_signal": 2321,
+      "linear_hits": 870,
+      "precision": 0.46285714285714286,
+      "recall": 0.6101694915254238,
+      "hits": 972,
+      "slots": 2100
+    },
+    {
+      "delay": 12,
+      "lookback": 19,
+      "with_signal": 5884,
+      "linear_hits": 868,
+      "precision": 0.4623809523809524,
+      "recall": 0.6095417451349655,
+      "hits": 971,
+      "slots": 2100
+    },
+    {
+      "delay": 14,
+      "lookback": 14,
+      "with_signal": 0,
+      "linear_hits": 435,
+      "precision": 0.22666666666666666,
+      "recall": 0.2988072818581293,
+      "hits": 476,
+      "slots": 2100
+    },
+    {
+      "delay": 14,
+      "lookback": 21,
+      "with_signal": 5938,
+      "linear_hits": 782,
+      "precision": 0.4195238095238095,
+      "recall": 0.5530445699937225,
+      "hits": 881,
+      "slots": 2100
+    }
+  ],
+  "version": "fp-8c52d921c7"
+}

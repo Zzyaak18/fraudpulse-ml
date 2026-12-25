@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-12-25 20:25:31.507147+00:00",
+  "url": "https://codeload.github.com/Fraud-Detection-Handbook/simulated-data-raw/zip/6e67dbd0a3bfe0d7ec33abc4bce5f37cd4ff0d6a",
+  "revision": "6e67dbd0a3bfe0d7ec33abc4bce5f37cd4ff0d6a",
+  "payload_sha256": "f4421b64aa1270104ad9752689e28096139cea83c761caa596c3f73279231309",
+  "parquet_sha256": "3e1c63377d6234a7cd7bf722cb3d439baaa8f3e790c9165198422744c0c3eed4",
+  "rows": 1754155,
+  "first": 1522540831,
+  "last": 1538351997,
+  "customers": 4990,
+  "terminals": 10000,
+  "nulls": 0,
+  "duplicates": 0,
+  "positives": 14681,
+  "fraud_rate": 0.008369271814634397,
+  "transactions_per_customer": {
+    "count": 4990.0,
+    "mean": 351.53406813627254,
+    "std": 205.1065114519071,
+    "min": 1.0,
+    "25%": 174.0,
+    "50%": 347.0,
+    "75%": 531.0,
+    "max": 767.0
+  },
+  "amount_by_label": {
+    "0": {
+      "count": 1739474.0,
+      "mean": 52.97790729841319,
+      "std": 39.4217333265793,
+      "min": 0.0,
+      "25%": 20.94,
+      "50%": 44.49,
+      "75%": 76.63,
+      "max": 219.98
+    },
+    "1": {
+      "count": 14681.0,
+      "mean": 131.16802397656835,
+      "std": 154.48579451981323,
+      "min": 0.02,
+      "25%": 32.98,
+      "50%": 72.22,
+      "75%": 177.3,
+      "max": 2628.0
+    }
+  }
+}

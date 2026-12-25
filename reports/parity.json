@@ -1,0 +1,32 @@
+{
+  "database": "PostgreSQL",
+  "seed_rows": 133966,
+  "compared": 1000,
+  "worst": {
+    "amount": 0.0,
+    "hour": 0.0,
+    "weekday": 0.0,
+    "n1h": 0.0,
+    "n24": 0.0,
+    "sum24": 1.1368683772161603e-13,
+    "n14d": 0.0,
+    "mean14": 5.684341886080802e-14,
+    "sd14": 2.842170943040401e-14,
+    "since": 0.0,
+    "ratio": 8.881784197001252e-16,
+    "z_amount": 1.3877787807814457e-15,
+    "velocity": 0.0,
+    "visits24": 0.0,
+    "sales24": 5.684341886080802e-14,
+    "visits14": 0.0,
+    "known": 0.0,
+    "bad": 0.0,
+    "bad_rate": 0.0,
+    "pair14": 0.0,
+    "new_pair": 0.0,
+    "pair_since": 0.0,
+    "reach24": 0.0,
+    "diversity24": 0.0
+  },
+  "max_score_delta": 0.0
+}
